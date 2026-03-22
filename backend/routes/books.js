@@ -28,6 +28,17 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/books/user/favorites - Get all favorite books for logged-in user (protected)
+// NOTE: This route MUST be defined before /:id to avoid Express matching "user" as an ID
+router.get('/user/favorites', auth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId).populate('favorites');
+    res.json(user.favorites);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching favorites.' });
+  }
+});
+
 // GET /api/books/:id - Get a single book by ID
 router.get('/:id', async (req, res) => {
   try {
@@ -87,16 +98,6 @@ router.post('/:id/favorite', auth, async (req, res) => {
     }
   } catch (error) {
     res.status(500).json({ message: 'Error updating favorites.' });
-  }
-});
-
-// GET /api/books/user/favorites - Get all favorite books for logged-in user (protected)
-router.get('/user/favorites', auth, async (req, res) => {
-  try {
-    const user = await User.findById(req.user.userId).populate('favorites');
-    res.json(user.favorites);
-  } catch (error) {
-    res.status(500).json({ message: 'Error fetching favorites.' });
   }
 });
 
