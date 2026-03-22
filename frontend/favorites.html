@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LibraryHub - Favorites</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <i class="fas fa-book-open"></i>
+      <h2>LibraryHub</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fas fa-home"></i><span>Home</span>
+      </a>
+      <a href="dashboard.html#novels" class="nav-item">
+        <i class="fas fa-feather-alt"></i><span>Novels</span>
+      </a>
+      <a href="dashboard.html#scientific" class="nav-item">
+        <i class="fas fa-flask"></i><span>Scientific</span>
+      </a>
+      <a href="dashboard.html#religious" class="nav-item">
+        <i class="fas fa-mosque"></i><span>Religious</span>
+      </a>
+      <a href="dashboard.html#grammar" class="nav-item">
+        <i class="fas fa-spell-check"></i><span>Grammar</span>
+      </a>
+      <a href="favorites.html" class="nav-item active">
+        <i class="fas fa-heart"></i><span>Favorites</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item" onclick="handleLogout()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <header class="top-header">
+      <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-title-header">
+        <h1><i class="fas fa-heart"></i> My Favorites</h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span id="usernameDisplay">User</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Favorites Grid -->
+    <div class="main-desk favorites-desk" id="favoritesContainer">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading favorites...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Read Book Modal/Overlay -->
+  <div class="modal-overlay" id="readModal">
+    <div class="modal-content read-modal">
+      <button class="modal-close" onclick="closeReadModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="read-modal-body">
+        <img id="modalBookCover" src="" alt="Book Cover" class="modal-book-cover">
+        <div class="modal-book-info">
+          <h2 id="modalBookTitle"></h2>
+          <p class="modal-author"><i class="fas fa-user-edit"></i> <span id="modalBookAuthor"></span></p>
+          <span class="modal-category" id="modalBookCategory"></span>
+          <div class="modal-description">
+            <h3>Description</h3>
+            <p id="modalBookDescription"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/favorites.js"></script>
+</body>
+</html>
