@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookVerse — Your Digital Library</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="hero" id="hero">
+    <!-- Navbar inside the header -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <!-- Logo -->
+        <a href="#" class="logo" data-page="home">
+          <i class="fas fa-book-open"></i>
+          <span>BookVerse</span>
+        </a>
+
+        <!-- Hamburger toggle (mobile) -->
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span class="hamburger"></span>
+        </button>
+
+        <!-- Navigation links -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+          <li><a href="#" class="nav-link" data-page="novels">Novels</a></li>
+          <li><a href="#" class="nav-link" data-page="scientific">Scientific</a></li>
+          <li><a href="#" class="nav-link" data-page="religious">Religious</a></li>
+          <li><a href="#" class="nav-link" data-page="grammar">Grammar</a></li>
+        </ul>
+
+        <!-- Search bar -->
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search books..." autocomplete="off" />
+          <button class="search-btn" id="searchBtn" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <h1>Discover Your Next Great Read</h1>
+      <p>Explore thousands of books across every genre — from timeless novels to groundbreaking science.</p>
+      <a href="#categories" class="hero-cta">Browse Collection <i class="fas fa-arrow-down"></i></a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- ===== HOME PAGE — Category Carousels ===== -->
+    <section class="page page-home active" id="page-home">
+      <div id="categories">
+
+        <!-- Novels Carousel -->
+        <div class="category-section" data-category="novels">
+          <div class="category-header">
+            <h2 class="category-title"><i class="fas fa-feather-alt"></i> Novels</h2>
+            <a href="#" class="view-all" data-page="novels">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="carousel-wrapper">
+            <button class="carousel-arrow arrow-left" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-track" id="carousel-novels"></div>
+            <button class="carousel-arrow arrow-right" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Scientific Carousel -->
+        <div class="category-section" data-category="scientific">
+          <div class="category-header">
+            <h2 class="category-title"><i class="fas fa-flask"></i> Scientific</h2>
+            <a href="#" class="view-all" data-page="scientific">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="carousel-wrapper">
+            <button class="carousel-arrow arrow-left" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-track" id="carousel-scientific"></div>
+            <button class="carousel-arrow arrow-right" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Religious Carousel -->
+        <div class="category-section" data-category="religious">
+          <div class="category-header">
+            <h2 class="category-title"><i class="fas fa-mosque"></i> Religious</h2>
+            <a href="#" class="view-all" data-page="religious">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="carousel-wrapper">
+            <button class="carousel-arrow arrow-left" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-track" id="carousel-religious"></div>
+            <button class="carousel-arrow arrow-right" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Grammar Carousel -->
+        <div class="category-section" data-category="grammar">
+          <div class="category-header">
+            <h2 class="category-title"><i class="fas fa-spell-check"></i> Grammar</h2>
+            <a href="#" class="view-all" data-page="grammar">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="carousel-wrapper">
+            <button class="carousel-arrow arrow-left" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-track" id="carousel-grammar"></div>
+            <button class="carousel-arrow arrow-right" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CATEGORY PAGES (Novels, Scientific, Religious, Grammar) ===== -->
+    <section class="page page-category" id="page-novels">
+      <div class="category-page-header">
+        <h2><i class="fas fa-feather-alt"></i> Novels</h2>
+        <p>Immerse yourself in captivating stories and unforgettable characters.</p>
+      </div>
+      <div class="books-grid" id="grid-novels"></div>
+    </section>
+
+    <section class="page page-category" id="page-scientific">
+      <div class="category-page-header">
+        <h2><i class="fas fa-flask"></i> Scientific Books</h2>
+        <p>Expand your knowledge with the latest discoveries and timeless science.</p>
+      </div>
+      <div class="books-grid" id="grid-scientific"></div>
+    </section>
+
+    <section class="page page-category" id="page-religious">
+      <div class="category-page-header">
+        <h2><i class="fas fa-mosque"></i> Religious Books</h2>
+        <p>Deepen your faith and understanding with sacred texts and teachings.</p>
+      </div>
+      <div class="books-grid" id="grid-religious"></div>
+    </section>
+
+    <section class="page page-category" id="page-grammar">
+      <div class="category-page-header">
+        <h2><i class="fas fa-spell-check"></i> Grammar Books</h2>
+        <p>Master language and writing with comprehensive grammar guides.</p>
+      </div>
+      <div class="books-grid" id="grid-grammar"></div>
+    </section>
+
+    <!-- ===== SEARCH RESULTS PAGE ===== -->
+    <section class="page page-category" id="page-search">
+      <div class="category-page-header">
+        <h2><i class="fas fa-search"></i> Search Results</h2>
+        <p id="searchResultsInfo">Showing results for ""</p>
+      </div>
+      <div class="books-grid" id="grid-search"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOOK DETAIL OVERLAY ==================== -->
+  <div class="overlay" id="bookOverlay">
+    <div class="overlay-content">
+      <button class="overlay-close" id="overlayClose" aria-label="Close overlay">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="overlay-body">
+        <div class="overlay-image">
+          <img id="overlayImg" src="" alt="Book cover" />
+        </div>
+        <div class="overlay-info">
+          <h2 id="overlayTitle"></h2>
+          <p class="overlay-author" id="overlayAuthor"></p>
+          <div class="overlay-category" id="overlayCategory"></div>
+          <p class="overlay-description" id="overlayDesc"></p>
+          <div class="overlay-actions">
+            <button class="btn btn-favorite overlay-fav" id="overlayFavBtn">
+              <i class="far fa-heart"></i> Add to Favorites
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo" data-page="home">
+          <i class="fas fa-book-open"></i>
+          <span>BookVerse</span>
+        </a>
+        <p>Your gateway to a world of knowledge and imagination.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" data-page="home">Home</a></li>
+          <li><a href="#" data-page="novels">Novels</a></li>
+          <li><a href="#" data-page="scientific">Scientific</a></li>
+          <li><a href="#" data-page="religious">Religious</a></li>
+          <li><a href="#" data-page="grammar">Grammar</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BookVerse. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="script.js"></script>
+</body>
+</html>
