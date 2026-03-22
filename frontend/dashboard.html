@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LibraryHub - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <i class="fas fa-book-open"></i>
+      <h2>LibraryHub</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="navigateTo('home', this)">
+        <i class="fas fa-home"></i><span>Home</span>
+      </a>
+      <a href="#" class="nav-item" onclick="navigateTo('novels', this)">
+        <i class="fas fa-feather-alt"></i><span>Novels</span>
+      </a>
+      <a href="#" class="nav-item" onclick="navigateTo('scientific', this)">
+        <i class="fas fa-flask"></i><span>Scientific</span>
+      </a>
+      <a href="#" class="nav-item" onclick="navigateTo('religious', this)">
+        <i class="fas fa-mosque"></i><span>Religious</span>
+      </a>
+      <a href="#" class="nav-item" onclick="navigateTo('grammar', this)">
+        <i class="fas fa-spell-check"></i><span>Grammar</span>
+      </a>
+      <a href="favorites.html" class="nav-item">
+        <i class="fas fa-heart"></i><span>Favorites</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item" onclick="handleLogout()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <!-- Top Header with Search Bar -->
+    <header class="top-header">
+      <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search books by title..." oninput="handleSearch(this.value)">
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-accent" onclick="openAddBookModal()">
+          <i class="fas fa-plus"></i> Add Book
+        </button>
+        <div class="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span id="usernameDisplay">User</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Desk - Book Categories Container -->
+    <div class="main-desk" id="mainDesk">
+      <!-- Categories are dynamically loaded here by dashboard.js -->
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading books...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Read Book Modal/Overlay -->
+  <div class="modal-overlay" id="readModal">
+    <div class="modal-content read-modal">
+      <button class="modal-close" onclick="closeReadModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="read-modal-body">
+        <img id="modalBookCover" src="" alt="Book Cover" class="modal-book-cover">
+        <div class="modal-book-info">
+          <h2 id="modalBookTitle"></h2>
+          <p class="modal-author"><i class="fas fa-user-edit"></i> <span id="modalBookAuthor"></span></p>
+          <span class="modal-category" id="modalBookCategory"></span>
+          <div class="modal-description">
+            <h3>Description</h3>
+            <p id="modalBookDescription"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-overlay" id="addBookModal">
+    <div class="modal-content add-book-modal">
+      <button class="modal-close" onclick="closeAddBookModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2><i class="fas fa-plus-circle"></i> Add New Book</h2>
+      <form id="addBookForm" onsubmit="handleAddBook(event)">
+        <div class="form-group">
+          <label for="bookTitle">Book Title</label>
+          <input type="text" id="bookTitle" placeholder="Enter book title" required>
+        </div>
+        <div class="form-group">
+          <label for="bookAuthor">Author</label>
+          <input type="text" id="bookAuthor" placeholder="Enter author name" required>
+        </div>
+        <div class="form-group">
+          <label for="bookCategory">Category</label>
+          <select id="bookCategory" required>
+            <option value="">Select a category</option>
+            <option value="novels">Novels</option>
+            <option value="scientific">Scientific</option>
+            <option value="religious">Religious</option>
+            <option value="grammar">Grammar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bookImage">Image URL</label>
+          <input type="url" id="bookImage" placeholder="Enter image URL (optional)">
+        </div>
+        <div class="form-group">
+          <label for="bookDescription">Description</label>
+          <textarea id="bookDescription" rows="4" placeholder="Enter book description"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-save"></i> Save Book
+        </button>
+        <div id="addBookMessage" class="auth-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
