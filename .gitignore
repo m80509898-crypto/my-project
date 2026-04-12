@@ -1,0 +1,11 @@
+# Database
+*.sqlite
+database.sqlite
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
